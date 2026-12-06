@@ -1,0 +1,40 @@
+name: Update stats
+
+# Copies the latest numbers from Home Assistant into stats.json every 15 minutes.
+# HA_STATS_URL (repo secret) is the Home Assistant /local/... address of the stats file.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch stats from Home Assistant
+        env:
+          HA_STATS_URL: ${{ secrets.HA_STATS_URL }}
+        run: |
+          if [ -z "$HA_STATS_URL" ]; then echo "HA_STATS_URL secret is not set"; exit 1; fi
+          curl -fsS --max-time 30 "$HA_STATS_URL" -o raw.json
+          # Keep only the fields the page shows, so nothing else can ever be published.
+          jq '{updated: .updated, people: [.people[] | {name, color, top_speed, top_speed_date, avg_speed, readings, miles, miles_today}]}' raw.json > stats.json
+          rm raw.json
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- stats.json; then echo "No change"; exit 0; fi
+          git config user.name "drive-stats-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit -m "Update stats"
+          git push

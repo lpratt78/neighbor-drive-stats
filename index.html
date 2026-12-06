@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Drive Stats</title>
+<meta name="theme-color" content="#0b0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Drive Stats">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --bg:#05070c; --card:#0a0f18; --edge:#1c3550; --text:#e8edf3; --muted:#7fa7c9; --sub:#c9d3de; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
+         padding: max(16px, env(safe-area-inset-top)) 14px 32px; }
+  main { max-width: 520px; margin: 0 auto; display:flex; flex-direction:column; gap:16px; }
+  header { display:flex; justify-content:space-between; align-items:baseline; padding: 0 4px; }
+  header h1 { font-size:22px; font-weight:500; margin:0; }
+  #updated { font-size:12px; color:var(--muted); }
+  #cards { display:flex; flex-direction:column; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--edge); border-radius:14px; padding:16px 12px 10px;
+          box-shadow: 0 0 10px rgba(40,120,200,.15); }
+  .card h2 { font-size:20px; font-weight:500; margin:2px 8px 6px; }
+  .card .subtitle { color:var(--muted); font-size:14px; margin:0 8px 10px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; border:2px solid var(--c);
+         box-shadow:0 0 8px var(--c); border-radius:16px; margin:8px 2px; padding:8px 10px; }
+  .who { display:flex; align-items:center; gap:12px; min-width:0; }
+  .avatar { position:relative; width:38px; height:38px; border-radius:50%; background:var(--c); color:#fff; display:flex;
+            align-items:center; justify-content:center; font-weight:700; font-size:16px; flex:none; }
+  .crown { position:absolute; top:-7px; right:-7px; width:18px; height:18px; border-radius:50%; background:#ffc107;
+           display:flex; align-items:center; justify-content:center; font-size:11px; }
+  .name { font-weight:600; font-size:14px; }
+  .sec { font-size:12px; color:var(--sub); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chip { display:flex; align-items:center; gap:8px; height:40px; padding:0 14px; border-radius:20px; border:1px solid var(--edge);
+          background:#0d1520; font-weight:700; font-size:16px; white-space:nowrap; box-shadow: inset 0 0 6px rgba(40,120,200,.15); }
+  .chip svg { width:22px; height:22px; fill:var(--c); }
+  .empty { color:var(--muted); padding:20px 8px; text-align:center; }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:4px; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Family Drive Stats</h1><span id="updated"></span></header>
+  <div id="cards"><div class="card empty">Loading…</div></div>
+  <footer>Updates automatically every 15 minutes. Speeds count only for the driver.</footer>
+</main>
+<script>
+const ICONS = {
+  speed: '<svg viewBox="0 0 24 24"><path d="M12,16A3,3 0 0,1 9,13C9,11.88 9.61,10.9 10.5,10.39L20.21,4.77L14.68,14.35C14.18,15.33 13.17,16 12,16M12,3C13.81,3 15.5,3.5 16.97,4.32L14.87,5.53C14,5.19 13,5 12,5A8,8 0 0,0 4,13C4,15.21 4.89,17.21 6.34,18.65H6.35C6.74,19.04 6.74,19.67 6.35,20.06C5.96,20.45 5.32,20.45 4.93,20.07V20.07C3.12,18.26 2,15.76 2,13A10,10 0 0,1 12,3M22,13C22,15.76 20.88,18.26 19.07,20.07V20.07C18.68,20.45 18.05,20.45 17.66,20.06C17.27,19.67 17.27,19.04 17.66,18.65V18.65C19.11,17.2 20,15.21 20,13C20,12 19.81,11 19.46,10.1L20.67,8C21.5,9.5 22,11.18 22,13Z"/></svg>',
+  avg: '<svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12C20,14.4 19,16.5 17.3,18C15.9,16.7 14,16 12,16C10,16 8.2,16.7 6.7,18C5,16.5 4,14.4 4,12A8,8 0 0,1 12,4M12,6.5L10.5,12.5A1.5,1.5 0 0,0 12,14A1.5,1.5 0 0,0 13.5,12.5L12,6.5Z"/></svg>',
+  road: '<svg viewBox="0 0 24 24"><path d="M11,16H13V20H11M11,10H13V14H11M11,4H13V8H11M4,22H20V2H4V22Z"/></svg>'
+};
+const MEDALS = ['🥇','🥈','🥉','4th'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = iso => { if (!iso) return 'unknown'; const d = new Date(iso.replace(' ', 'T'));
+  return isNaN(d) ? 'unknown' : d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}); };
+
+function card(title, subtitle, people, value, chip, second, icon) {
+  const ranked = [...people].sort((a, b) => value(b) - value(a));
+  const rows = ranked.map((p, i) => `
+    <div class="row" style="--c:${esc(p.color)}">
+      <div class="who">
+        <div class="avatar">${esc(p.name[0])}${i === 0 ? '<span class="crown">👑</span>' : ''}</div>
+        <div><div class="name">${esc(p.name)}</div><div class="sec">${MEDALS[i] || (i+1)+'th'} · ${esc(second(p))}</div></div>
+      </div>
+      <div class="chip" style="--c:${esc(p.color)}">${ICONS[icon]}<span>${esc(chip(p))}</span></div>
+    </div>`).join('');
+  return `<section class="card"><h2>${title}</h2><div class="subtitle">${subtitle}</div>${rows}</section>`;
+}
+
+async function load() {
+  try {
+    const r = await fetch('stats.json?t=' + Date.now(), {cache: 'no-store'});
+    const s = await r.json();
+    const P = s.people || [];
+    document.getElementById('cards').innerHTML =
+      card('🏁 Fastest ever', 'All-time top speed per person', P, p => p.top_speed,
+           p => p.top_speed.toFixed(1) + ' mph', p => 'set ' + fmtDate(p.top_speed_date), 'speed') +
+      card('🚗 Average speed', 'All-time average while moving, 5 mph and up', P, p => p.avg_speed,
+           p => p.avg_speed.toFixed(1) + ' mph', p => p.readings + ' readings', 'avg') +
+      card('🛣️ Miles driven', 'All-time miles per person (since Dec 1)', P, p => p.miles,
+           p => Math.round(p.miles).toLocaleString() + ' mi', p => p.miles_today.toFixed(1) + ' mi today', 'road');
+    const u = new Date(s.updated);
+    document.getElementById('updated').textContent = isNaN(u) ? '' :
+      'Updated ' + u.toLocaleString('en-US', {weekday:'short', hour:'numeric', minute:'2-digit'});
+  } catch (e) {
+    document.getElementById('cards').innerHTML = '<div class="card empty">Stats aren\'t available right now. Try again in a few minutes.</div>';
+  }
+}
+load();
+setInterval(load, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
