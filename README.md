@@ -1,4 +1,4 @@
-# Family Drive Stats
+# Neighbor Drive Stats
 
 A read-only page with the Fastest ever, Average speed and Miles driven cards from the Life360 dashboard in Home Assistant.
 
