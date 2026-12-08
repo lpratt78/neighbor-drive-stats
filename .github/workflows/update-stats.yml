@@ -1,10 +1,12 @@
 name: Update stats
 
-# Copies the latest numbers from Home Assistant into stats.json every 15 minutes.
+# Copies the latest numbers from Home Assistant into stats.json.
+# GitHub often skips scheduled runs on small repos, so this asks every 5 minutes
+# (on 12-07/12-08 only 3 of ~140 quarter-hour runs actually happened).
 # HA_STATS_URL (repo secret) is the Home Assistant /local/... address of the stats file.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
