@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T12:55:00.192623-06:00",
+  "updated": "2026-12-20T16:10:00.192509-06:00",
   "people": [
     {
       "name": "Luke",
@@ -26,20 +26,20 @@
       "color": "#26a69a",
       "top_speed": 72.5,
       "top_speed_date": "2026-12-18 10:34:14",
-      "avg_speed": 26.5,
-      "readings": 429,
-      "miles": 95.6,
-      "miles_today": 0.0
+      "avg_speed": 26.6,
+      "readings": 471,
+      "miles": 101.7,
+      "miles_today": 6.1
     },
     {
       "name": "Shiv",
       "color": "#fb8c00",
       "top_speed": 88.6,
       "top_speed_date": "2026-12-05 13:05:34",
-      "avg_speed": 38.3,
-      "readings": 1001,
-      "miles": 343.3,
-      "miles_today": 54.5
+      "avg_speed": 38.2,
+      "readings": 1008,
+      "miles": 344.0,
+      "miles_today": 55.2
     }
   ]
 }
