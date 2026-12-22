@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T17:35:00.191401-06:00",
+  "updated": "2026-12-21T22:10:00.294494-06:00",
   "people": [
     {
       "name": "Luke",
@@ -26,10 +26,10 @@
       "color": "#26a69a",
       "top_speed": 78.7,
       "top_speed_date": "2026-12-21 16:34:10",
-      "avg_speed": 30.0,
-      "readings": 560,
-      "miles": 132.4,
-      "miles_today": 29.1
+      "avg_speed": 32.2,
+      "readings": 617,
+      "miles": 161.2,
+      "miles_today": 57.9
     },
     {
       "name": "Shiv",
