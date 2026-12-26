@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T19:20:00.297051-06:00",
+  "updated": "2026-12-26T01:35:00.294488-06:00",
   "people": [
     {
       "name": "Luke",
@@ -9,7 +9,7 @@
       "avg_speed": 54.2,
       "readings": 1676,
       "miles": 1000.7,
-      "miles_today": 2.5
+      "miles_today": 0.0
     },
     {
       "name": "Ashton",
@@ -29,7 +29,7 @@
       "avg_speed": 31.2,
       "readings": 664,
       "miles": 171.1,
-      "miles_today": 3.2
+      "miles_today": 0.0
     },
     {
       "name": "Shiv",
@@ -39,7 +39,7 @@
       "avg_speed": 42.6,
       "readings": 1622,
       "miles": 654.4,
-      "miles_today": 64.0
+      "miles_today": 0.0
     }
   ]
 }
