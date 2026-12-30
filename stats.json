@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-29T14:50:00.098934-06:00",
+  "updated": "2026-12-29T19:45:00.096410-06:00",
   "people": [
     {
       "name": "Luke",
       "color": "#e53935",
       "top_speed": 109.7,
       "top_speed_date": "2026-12-24 18:23:07",
-      "avg_speed": 52.0,
-      "readings": 1905,
-      "miles": 1123.4,
-      "miles_today": 19.7
+      "avg_speed": 51.9,
+      "readings": 2002,
+      "miles": 1179.3,
+      "miles_today": 75.6
     },
     {
       "name": "Ashton",
@@ -18,8 +18,8 @@
       "top_speed_date": "2026-12-24 13:42:17",
       "avg_speed": 56.5,
       "readings": 1727,
-      "miles": 1320.8,
-      "miles_today": 0.0
+      "miles": 1321.1,
+      "miles_today": 0.3
     },
     {
       "name": "Sarah",
@@ -27,19 +27,19 @@
       "top_speed": 78.7,
       "top_speed_date": "2026-12-21 16:34:10",
       "avg_speed": 30.8,
-      "readings": 699,
-      "miles": 175.1,
-      "miles_today": 0.8
+      "readings": 701,
+      "miles": 175.3,
+      "miles_today": 1.0
     },
     {
       "name": "Shiv",
       "color": "#fb8c00",
       "top_speed": 88.6,
       "top_speed_date": "2026-12-05 13:05:34",
-      "avg_speed": 42.1,
-      "readings": 1931,
-      "miles": 763.9,
-      "miles_today": 2.2
+      "avg_speed": 41.9,
+      "readings": 1944,
+      "miles": 765.4,
+      "miles_today": 3.7
     }
   ]
 }
